@@ -28,3 +28,7 @@ In simple words releases are running instance of Helm charts which will have ver
 ## Work Flow
 
 ![helm4](https://user-images.githubusercontent.com/29688323/113850075-b7006d80-97b7-11eb-9a2d-59b1a888e198.JPG)
+
+
+![helm5](https://user-images.githubusercontent.com/29688323/113855278-7c99cf00-97bd-11eb-9a76-c822e34d5138.JPG)
+
