@@ -16,4 +16,13 @@
 - Repeatability
 - Reliability 
 - manage multiple environment deployment by just changing values.yaml
-- manage any complex environments  
+- manage any complex environments 
+
+
+**Package manager need and purpose** 
+
+- Assume like you are deploying application which has lot of components like secrets, config maps, pv, pvc and many more in that case all the files should be deployed in organized manner, helm make these kind of deployment very easy.
+
+- Assume the application should be deployed across multiple environments, in that case values like port, targetport, metadata, replica count, many other thigs might vary. in this case if you dont use helm then you need to have 2 versions of yaml files for different environments. if you use helm, there is no need of changing actual manifest file, its just we need to change the values.yaml for different environments.
+
+ 
