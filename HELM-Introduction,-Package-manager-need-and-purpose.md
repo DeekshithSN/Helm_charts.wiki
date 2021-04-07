@@ -25,4 +25,14 @@
 
 - Assume the application should be deployed across multiple environments, in that case values like port, targetport, metadata, replica count, many other thigs might vary. in this case if you dont use helm then you need to have 2 versions of yaml files for different environments. if you use helm, there is no need of changing actual manifest file, its just we need to change the values.yaml for different environments.
 
+below are sample pictures which gives better idea 
+
+if you use kubernetes 
+
+<img width="542" alt="helm1" src="https://user-images.githubusercontent.com/29688323/113848022-acdd6f80-97b5-11eb-8f7f-60ab061948e1.png">
+
+if you use helm charts 
+
+<img width="769" alt="helm2" src="https://user-images.githubusercontent.com/29688323/113848748-69373580-97b6-11eb-99cc-5fb007f0a450.png">
+
  
