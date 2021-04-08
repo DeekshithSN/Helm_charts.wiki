@@ -7,3 +7,7 @@
 - [Architecture, difference between HELM 2 and HELM 3](https://github.com/DeekshithSN/Helm_charts/wiki/Architecture,-difference-between-HELM-2-and-HELM-3)
 - [Repository quick introduction](https://github.com/DeekshithSN/Helm_charts/wiki/Repository-quick-introduction)
 - Creating first custom chart and summary about files present in charts 
+- Helm built in objects 
+- Read and set values to template 
+- Template functions 
+- Template pipeline 
