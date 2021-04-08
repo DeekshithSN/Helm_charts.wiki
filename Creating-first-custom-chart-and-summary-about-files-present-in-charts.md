@@ -130,7 +130,7 @@ Adding an alias for a dependency chart would put a chart in dependencies using a
 
 One can use alias in cases where they need to access a chart with other name(s).
 
-# parentchart/Chart.yaml
+parentchart/Chart.yaml
 
 ```
 dependencies:
@@ -156,3 +156,5 @@ new-subchart-2
 ```
 
 The manual way of achieving this is by copy/pasting the same chart in the charts/ directory multiple times with different names.
+
+
