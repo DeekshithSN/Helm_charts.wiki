@@ -60,7 +60,7 @@ annotations:
   example: A list of annotations keyed by name (optional).
 ```
 
-## template folder
+## The template folder
 
 this folder has all the manifest files like deployment, config maps, secrets and many other kubernetes manifest files 
 
@@ -69,3 +69,90 @@ this folder has all the manifest files like deployment, config maps, secrets and
 A **[LICENSE](https://en.wikipedia.org/wiki/Software_license)** is a plain text file containing the license for the chart. The chart can contain a license as it may have programming logic in the templates and would therefore not be configuration only. There can also be separate license(s) for the application installed by the chart, if required.
 
 
+A **README** for a chart should be formatted in Markdown (README.md), and should generally contain:
+
+- A description of the application or service the chart provides
+- Any prerequisites or requirements to run the chart
+- Descriptions of options in values.yaml and default values
+- Any other information that may be relevant to the installation or configuration of the chart
+
+When hubs and other user interfaces display details about a chart that detail is pulled from the content in the README.md file.
+
+The chart can also contain a short plain text **templates/NOTES.txt** file that will be printed out after installation, and when viewing the status of a release. This file is evaluated as a template, and can be used to display usage notes, next steps, or any other information relevant to a release of the chart. For example, instructions could be provided for connecting to a database, or accessing a web UI. Since this file is printed to STDOUT when running helm install or helm status, it is recommended to keep the content brief and point to the README for greater detail.
+
+## The Chrats folder 
+
+In Helm, one chart may depend on any number of other charts. These dependencies can be dynamically linked using the `dependencies` field in `Chart.yaml` or brought in to the `charts/` directory and managed manually.
+
+#### Managing Dependencies with the dependencies field
+The charts required by the current chart are defined as a list in the `dependencies` field.
+
+```
+dependencies:
+  - name: apache
+    version: 1.2.3
+    repository: https://example.com/charts
+  - name: mysql
+    version: 3.2.1
+    repository: https://another.example.com/charts
+```
+
+- The name field is the name of the chart you want.
+- The version field is the version of the chart you want.
+- The repository field is the full URL to the chart repository. Note that you must also use helm repo add to add that repo locally.
+- You might use the name of the repo instead of URL
+
+```
+$ helm repo add fantastic-charts https://fantastic-charts.storage.googleapis.com
+```
+
+```
+dependencies:
+  - name: awesomeness
+    version: 1.0.0
+    repository: "@fantastic-charts"
+```
+
+Once you have defined dependencies, you can run `helm dependency update` and it will use your dependency file to download all the specified charts into your `charts/` directory for you.
+
+When `helm dependency update` retrieves charts, it will store them as chart archives in the `charts/` directory. So for the example above, one would expect to see the following files in the charts directory:
+
+```
+charts/
+  apache-1.2.3.tgz
+  mysql-3.2.1.tgz
+```
+
+#### Alias field in dependencies
+In addition to the other fields above, each requirements entry may contain the optional field alias.
+
+Adding an alias for a dependency chart would put a chart in dependencies using alias as name of new dependency.
+
+One can use alias in cases where they need to access a chart with other name(s).
+
+# parentchart/Chart.yaml
+
+```
+dependencies:
+  - name: subchart
+    repository: http://localhost:10191
+    version: 0.1.0
+    alias: new-subchart-1
+  - name: subchart
+    repository: http://localhost:10191
+    version: 0.1.0
+    alias: new-subchart-2
+  - name: subchart
+    repository: http://localhost:10191
+    version: 0.1.0
+```
+
+In the above example we will get 3 dependencies in all for parentchart:
+
+```
+subchart
+new-subchart-1
+new-subchart-2
+```
+
+The manual way of achieving this is by copy/pasting the same chart in the charts/ directory multiple times with different names.
