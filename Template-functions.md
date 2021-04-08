@@ -108,7 +108,7 @@ output:
       food: "pizza"
       
 
-## include 
+##5. include 
 
 The include function allows you to bring in another template, and then pass the results to other template functions.
 
