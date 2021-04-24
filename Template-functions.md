@@ -1,3 +1,13 @@
+
+we want to transform the supplied data in a way that makes it more useable to us.
+
+Syntax –> function_name arg1 arg2 …..
+
+60 available functions
+
+Some of them defined by Go template language https://godoc.org/text/template and Most of the others are part of the Sprig template library https://masterminds.github.io/sprig/ 
+
+
 # Helm functions and examples
 
 
@@ -108,7 +118,7 @@ output:
       food: "pizza"
       
 
-##5. include 
+## 5. include 
 
 The include function allows you to bring in another template, and then pass the results to other template functions.
 
