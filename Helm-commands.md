@@ -34,9 +34,9 @@ name | description
 
 
 
-- Command to check helm version 
+- Command to create a new chart with default files
 
 ```
-helm version
+helm create chart_name
 ```
 
